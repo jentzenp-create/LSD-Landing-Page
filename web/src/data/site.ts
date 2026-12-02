@@ -362,6 +362,7 @@ export const photos = {
   'web-design': { src: '/photos/web-design.jpg', alt: 'A man on his porch at sunset, looking something up on his phone' },
   'ai-agents': { src: '/photos/ai-agents.jpg', alt: 'A phone lighting up on the dashboard of a work truck parked at a job site at dusk, gloves and wrenches on the seat' },
   tahoe: { src: '/photos/tahoe.jpg', alt: 'Sunrise over Lake Tahoe from the shore, granite boulders in clear water and the sun clearing the mountains' },
+  home: { src: '/photos/home.jpg', alt: 'A shop owner unlocking the front door of a small-town business at sunrise, a work van parked at the curb' },
 } as const;
 
 export const projectBySlug =(slug: string) => projects.find((p) => p.slug === slug);

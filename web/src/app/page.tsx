@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { capabilities, process, projects, site, testimonials } from '@/data/site';
+import Image from 'next/image';
+import { capabilities, photos, process, projects, site, testimonials } from '@/data/site';
 import { getPublishedPosts, formatDate } from '@/data/blog';
 import { SunMark, Arrow } from '@/components/SunMark';
 import { HeroMeta } from '@/components/HeroMeta';
@@ -112,6 +113,10 @@ export default function Home() {
         </div>
         <FigureMotion />
       </section>
+
+      <figure className="paper photo-band" data-reveal="clip">
+        <Image src={photos.home.src} alt={photos.home.alt} width={1584} height={672} sizes="100vw" />
+      </figure>
 
       {/* 5. Work */}
       <section className="paper section" aria-labelledby="work-title">
