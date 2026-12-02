@@ -5,9 +5,9 @@ export const site = {
   name: 'Local Sun Digital',
   short: 'Local Sun',
   url: 'https://localsundigital.com',
-  role: 'AI growth systems for local businesses',
+  role: 'AI growth systems for small businesses',
   description:
-    'Local Sun Digital builds AI growth systems for local and service businesses: SEO, cold email and websites, with AI agents that follow up on every lead.',
+    'Local Sun Digital builds AI growth systems for small businesses: SEO, cold email and websites, with AI agents that follow up on every lead.',
   email: 'jentzen@localsundigital.com',
   phone: '775-362-8504',
   phoneHref: 'tel:+17753628504',
@@ -54,7 +54,7 @@ export const capabilities: Capability[] = [
   {
     slug: 'seo',
     name: 'SEO',
-    title: 'AI-assisted SEO for local businesses',
+    title: 'AI-assisted SEO for small businesses',
     line: 'Get found on Google, in the map pack and in AI answers.',
     description:
       'Local SEO built for Google and AI search: technical fixes, service and city pages, Google Business Profile work and reviews, run every month by Local Sun Digital.',
@@ -121,7 +121,7 @@ export const capabilities: Capability[] = [
     title: 'Websites built to turn visitors into calls',
     line: 'A site that earns trust in five seconds and makes the next step obvious.',
     description:
-      'Custom websites for local and service businesses: fast, mobile-first, built for SEO and wired into your CRM so every lead gets a follow-up.',
+      'Custom websites for small businesses: fast, mobile-first, built for SEO and wired into your CRM so every lead gets a follow-up.',
     hero: 'Your website should be your best salesperson.',
     lede:
       'We design and build fast, mobile-first sites that explain what you do, prove you are good at it and make it easy to call, book or ask for a quote.',
@@ -152,7 +152,7 @@ export const capabilities: Capability[] = [
     title: 'AI agents for sales and marketing',
     line: 'The layer that runs through everything: follow-up, reviews, booking and reporting.',
     description:
-      'AI agents for local businesses that answer leads, follow up, request reviews and book appointments, connected to your CRM and run by Local Sun Digital.',
+      'AI agents for small businesses that answer leads, follow up, request reviews and book appointments, connected to your CRM and run by Local Sun Digital.',
     hero: 'The part of your team that never forgets to follow up.',
     lede:
       'SEO, cold email and your website all create conversations. AI agents make sure every one gets an answer: in seconds, in your voice, with a human stepping in when it matters.',

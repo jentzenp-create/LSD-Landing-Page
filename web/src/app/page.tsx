@@ -9,7 +9,7 @@ import { FigureMotion } from '@/components/FigureMotion';
 import { WorkCard } from '@/components/WorkCard';
 import { SunsetCta } from '@/components/SunsetCta';
 
-const headline = ['AI growth', 'systems for', 'local business.'];
+const headline = ['AI growth', 'systems for', 'small business.'];
 
 export default function Home() {
   const three = capabilities.filter((c) => c.slug !== 'ai-agents');
@@ -56,7 +56,7 @@ export default function Home() {
       <section className="paper section" aria-labelledby="statement-title">
         <div className="wrap grid">
           <h2 id="statement-title" className="statement__text t-l" data-split="lines">
-            Most local businesses do not have a marketing problem. They have a follow-up problem.
+            Most small businesses do not have a marketing problem. They have a follow-up problem.
           </h2>
           <div className="statement__aside">
             <p className="lede" data-reveal="fade">
@@ -147,7 +147,7 @@ export default function Home() {
               <p className="lede">Reply rate on a recent cold email campaign: about 12,000 sends and 8 sales opportunities in under three weeks.</p>
             </div>
           </div>
-          <figure className="quote" style={{ maxWidth: '52rem' }} data-reveal="up">
+          <figure className="quote" style={{ gridColumn: '1 / -1', maxWidth: '52rem' }} data-reveal="up">
             <blockquote className={quote.placeholder ? 'ph' : undefined}>“{quote.quote}”</blockquote>
             <figcaption>
               <span>{quote.name ?? quote.company}</span>

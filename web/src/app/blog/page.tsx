@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { formatDate, getPublishedPosts } from '@/data/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog: AI, SEO and follow-up for local businesses',
-  description: 'Plain-English guides on AI agents, AI-powered SEO, cold email and automation for owners of local and service businesses.',
+  title: 'Blog: AI, SEO and follow-up for small businesses',
+  description: 'Plain-English guides on AI agents, AI-powered SEO, cold email and automation for owners of small businesses.',
 };
 
 export const revalidate = 3600; // scheduled posts appear on their date

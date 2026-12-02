@@ -5,7 +5,7 @@ import { SunsetCta } from '@/components/SunsetCta';
 
 export const metadata: Metadata = {
   title: 'About us',
-  description: 'Local Sun Digital is a Lake Tahoe, California agency building AI growth systems for local and service businesses since 2022. Founded by Jentzen Pepple.',
+  description: 'Local Sun Digital is a Lake Tahoe, California agency building AI growth systems for small businesses since 2022. Founded by Jentzen Pepple.',
 };
 
 const values = [
@@ -21,7 +21,7 @@ export default function About() {
       <section className="page-hero night" aria-labelledby="page-title">
         <p className="label" data-reveal="fade" data-intro>About</p>
         <h1 id="page-title" className="page-hero__title t-xl" style={{ marginTop: '1.25rem' }}>
-          We help local businesses shine, with systems that keep working after hours.
+          We help small businesses shine, with systems that keep working after hours.
         </h1>
       </section>
 
