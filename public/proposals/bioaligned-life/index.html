@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The BioAligned Life × Local Sun Digital · Growth Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #F2B705;
+      --gold-dim: rgba(242, 183, 5, 0.15);
+      --gold-glow: rgba(242, 183, 5, 0.25);
+      --bg: #0E0E0E;
+      --surface: #1A1A1A;
+      --surface-2: #222222;
+      --border: rgba(255,255,255,0.07);
+      --border-gold: rgba(242, 183, 5, 0.35);
+      --text: #FFFFFF;
+      --text-muted: rgba(255,255,255,0.55);
+      --text-dim: rgba(255,255,255,0.35);
+      --radius-card: 20px;
+      --radius-sm: 12px;
+
+      /* Secondary accents — section tinting & chart color only, never the
+         primary CTA/button color. See brand.md "Visual variety practice". */
+      --accent-blue: #4F8CFF;
+      --accent-blue-dim: rgba(79, 140, 255, 0.12);
+      --accent-blue-border: rgba(79, 140, 255, 0.35);
+      --accent-teal: #2FD6B0;
+      --accent-teal-dim: rgba(47, 214, 176, 0.12);
+      --accent-teal-border: rgba(47, 214, 176, 0.35);
+      --accent-rose: #FF5C5C;
+      --accent-rose-dim: rgba(255, 92, 92, 0.12);
+      --accent-rose-border: rgba(255, 92, 92, 0.35);
+
+      /* Light-section tokens — see .section-light below */
+      --cream: #F7F2E7;
+      --gold-ink: #9C6B00;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14,14,14,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav img { height: 48px; object-fit: contain; }
+    .nav-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .nav-label span { color: var(--gold); }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 24px 90px;
+      text-align: center;
+    }
+    .hero-bg-lines { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-line { position: absolute; background: rgba(242, 183, 5, 0.08); transform-origin: center; }
+    .hero-line.h { width: 100%; height: 1px; left: 0; }
+    .hero-line.v { width: 1px; height: 100%; top: 0; }
+    .hero-line.h:nth-child(1) { top: 20%; }
+    .hero-line.h:nth-child(2) { top: 60%; }
+    .hero-line.h:nth-child(3) { top: 85%; }
+    .hero-line.v:nth-child(4) { left: 15%; }
+    .hero-line.v:nth-child(5) { left: 50%; }
+    .hero-line.v:nth-child(6) { left: 85%; }
+    .hero-dot { position: absolute; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; opacity: 0.6; }
+    .hero-dot:nth-child(7)  { top: 20%; left: 15%; transform: translate(-50%,-50%); }
+    .hero-dot:nth-child(8)  { top: 20%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-dot:nth-child(9)  { top: 20%; left: 85%; transform: translate(-50%,-50%); }
+    .hero-dot:nth-child(10) { top: 60%; left: 15%; transform: translate(-50%,-50%); }
+    .hero-dot:nth-child(11) { top: 60%; left: 85%; transform: translate(-50%,-50%); }
+
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-dim); border: 1px solid var(--border-gold);
+      border-radius: 99px; padding: 6px 14px;
+      font-size: 12px; font-weight: 700; color: var(--gold);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900; line-height: 1.08; letter-spacing: -0.02em;
+      margin-bottom: 24px; color: var(--text);
+    }
+    h1 .gold { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px); font-weight: 500;
+      color: var(--text-muted); max-width: 560px;
+      margin: 0 auto 36px; line-height: 1.65;
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 52px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--border-gold); border-radius: 99px;
+      padding: 8px 16px; font-size: 13px; font-weight: 600;
+      color: var(--gold); background: var(--gold-dim);
+    }
+    .badge svg { flex-shrink: 0; }
+
+    .scroll-cue {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--text-dim); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    /* ── SECTION HEADERS ── */
+    .section { padding: 80px 0; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-title { font-size: clamp(26px, 4vw, 42px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; color: var(--text); margin-bottom: 16px; }
+    .section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 600px; }
+    .section-header { margin-bottom: 52px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+
+    /* ── SECTION TINTS ──
+       Apply ONE of these to a <section class="section ..."> to break up flat
+       black. Alternate by what the section is about (see brand.md): never
+       stack two tinted sections back-to-back without a plain one between. */
+    .section-tint-gold { background: radial-gradient(ellipse 900px 500px at 50% 0%, var(--gold-dim), transparent 70%); }
+    .section-tint-blue { background: radial-gradient(ellipse 900px 500px at 80% 0%, var(--accent-blue-dim), transparent 70%); }
+    .section-tint-teal { background: radial-gradient(ellipse 900px 500px at 20% 100%, var(--accent-teal-dim), transparent 70%); }
+    .section-tint-rose { background: radial-gradient(ellipse 900px 500px at 80% 100%, var(--accent-rose-dim), transparent 70%); }
+
+    /* ── LIGHT SECTION ──
+       Redefines the shared tokens for everything inside it, so .card,
+       .stat-tile, .check-list etc. all flip to dark-text-on-cream for free
+       because they're already built from these variables. Use 1-2 per
+       page, as a breather between dark sections — never the whole page. */
+    .section-light {
+      background: var(--cream);
+      --bg: var(--cream);
+      --surface: #FFFFFF;
+      --surface-2: #F1EADA;
+      --border: rgba(14,14,14,0.09);
+      --border-gold: rgba(156,107,0,0.4);
+      --text: #17140D;
+      --text-muted: rgba(23,20,13,0.62);
+      --text-dim: rgba(23,20,13,0.4);
+      --gold: var(--gold-ink);
+      --gold-dim: rgba(156,107,0,0.12);
+      --accent-blue-dim: rgba(40,90,200,0.1);
+      --accent-teal-dim: rgba(20,140,110,0.1);
+      --accent-rose-dim: rgba(200,40,40,0.1);
+      color: var(--text);
+    }
+    .section-light .card:hover { box-shadow: 0 12px 32px rgba(23,20,13,0.1), 0 0 0 1px var(--border-gold); }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); margin: 0; }
+
+    /* ── CARDS GRID ── */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 32px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px var(--border-gold); }
+    .card.gold-border { border-color: var(--border-gold); background: linear-gradient(135deg, var(--surface) 0%, var(--gold-dim) 100%); }
+
+    .icon-wrap {
+      width: 48px; height: 48px; background: var(--gold-dim);
+      border: 1px solid var(--border-gold); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; flex-shrink: 0;
+    }
+    .icon-wrap svg { color: var(--gold); }
+
+    .card-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.3; }
+    .card-body { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── CHECKLIST ── */
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--text-muted); font-weight: 500; line-height: 1.5; }
+    .check-icon {
+      width: 22px; height: 22px; background: var(--gold-dim);
+      border: 1px solid var(--border-gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ── PACKAGE SECTIONS ── */
+    .package-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 32px; }
+    .pkg-num {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--gold); color: #000;
+      font-size: 18px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .pkg-title { font-size: 22px; font-weight: 800; color: var(--text); }
+    .pkg-price {
+      margin-left: auto; background: var(--gold-dim);
+      border: 1px solid var(--border-gold); border-radius: 99px;
+      padding: 6px 18px; font-size: 15px; font-weight: 800; color: var(--gold);
+    }
+
+    .bonus-tag {
+      display: inline-block; background: var(--gold); color: #000;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      border-radius: 99px; padding: 3px 10px; margin-bottom: 10px;
+    }
+
+    .stat-callout {
+      background: linear-gradient(135deg, rgba(242,183,5,0.12), rgba(242,183,5,0.04));
+      border: 1px solid var(--border-gold); border-radius: var(--radius-card);
+      padding: 32px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px;
+      margin-top: 32px;
+    }
+    .stat-num { font-size: 48px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 14px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+    .stat-note { font-size: 14px; color: var(--text-muted); line-height: 1.65; max-width: 500px; }
+
+    /* ── PRICING TABLE ── */
+    .pricing-table { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+    .pricing-row { display: flex; align-items: center; justify-content: space-between; padding: 20px 32px; border-bottom: 1px solid var(--border); gap: 16px; }
+    .pricing-row:last-child { border-bottom: none; }
+    .pricing-row.total { background: linear-gradient(135deg, rgba(242,183,5,0.1), rgba(242,183,5,0.03)); border-top: 1px solid var(--border-gold); }
+    .pricing-pkg { font-size: 15px; font-weight: 600; color: var(--text); }
+    .pricing-pkg small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+    .pricing-amt { font-size: 18px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .pricing-row.total .pricing-pkg { font-size: 17px; font-weight: 800; }
+    .pricing-row.total .pricing-amt { font-size: 26px; }
+    .pricing-note { font-size: 12px; color: var(--text-dim); font-style: italic; text-align: center; padding: 16px 32px; border-top: 1px solid var(--border); }
+
+    /* ── WHY LSD ── */
+    .why-card {
+      display: flex; align-items: flex-start; gap: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 28px 32px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .why-card:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,0.35); }
+    .why-body { flex: 1; }
+    .why-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .why-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, #161106 0%, #0E0E0E 100%);
+      border-top: 1px solid var(--border-gold);
+      padding: 100px 24px; text-align: center;
+    }
+    .cta-title { font-size: clamp(28px, 5vw, 52px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .cta-sub { font-size: 17px; color: var(--text-muted); margin-bottom: 40px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: #000;
+      font-size: 16px; font-weight: 800;
+      padding: 16px 36px; border-radius: 99px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: scale(1.04); box-shadow: 0 8px 32px rgba(242,183,5,0.35); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--text-muted); font-size: 15px; font-weight: 600;
+      text-decoration: none; transition: color 0.2s ease; margin-top: 20px;
+    }
+    .btn-ghost:hover { color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; max-width: 1100px; margin: 0 auto;
+    }
+    footer img { height: 36px; opacity: 0.6; }
+    .footer-note { font-size: 12px; color: var(--text-dim); }
+
+    /* ── 2-COL LAYOUT ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+      .pricing-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+
+    @media (max-width: 500px) {
+      nav { padding: 14px 16px; }
+      .hero { padding: 70px 16px 60px; }
+      .section { padding: 60px 0; }
+      .card { padding: 24px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .card { border: 1px solid #ddd; background: #fafafa; }
+      nav { display: none; }
+    }
+
+    /* ── BIOALIGNED LIFE: page-specific components (built from tokens) ── */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .stat-tile {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--gold-dim) 140%);
+      border: 1px solid var(--border); border-radius: var(--radius-card); padding: 28px;
+    }
+    .stat-tile .stat-num { font-size: 40px; }
+    .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+    .compare-table th, .compare-table td { text-align: left; padding: 18px 22px; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.55; vertical-align: top; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table th { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); background: var(--surface-2); }
+    .compare-table th.win { color: var(--gold); }
+    .compare-table td:first-child { font-weight: 700; color: var(--text); width: 20%; }
+    .compare-table td { color: var(--text-muted); }
+    .compare-table td.win { color: var(--text); background: var(--gold-dim); }
+    .compare-wrap { overflow-x: auto; }
+    .viz { width: 100%; height: auto; display: block; }
+    .viz text { font-family: 'Inter', sans-serif; }
+    .callout-note {
+      margin-top: 28px; padding: 22px 26px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent-blue-dim), var(--surface));
+      border: 1px solid var(--accent-blue-border); font-size: 14px; color: var(--text-muted); line-height: 1.65;
+    }
+    .callout-note strong { color: var(--text); }
+    .phase-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent-teal); border: 1px solid var(--accent-teal-border); background: var(--accent-teal-dim);
+      border-radius: 99px; padding: 4px 12px; margin-left: 4px;
+    }
+    @media (max-width: 720px) {
+      .compare-table th, .compare-table td { padding: 14px; font-size: 13px; }
+    }
+    .viz .t-main { fill: var(--text); }
+    .viz .t-muted { fill: var(--text-muted); }
+    .viz .t-dim { fill: var(--text-dim); }
+    .viz .t-gold { fill: var(--gold); }
+    .viz .t-teal { fill: var(--accent-teal); }
+    .viz .node { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .viz .node-gold { fill: var(--gold-dim); stroke: var(--border-gold); stroke-width: 1.5; }
+    .viz .node-teal { fill: var(--accent-teal-dim); stroke: var(--accent-teal-border); stroke-width: 1.5; }
+    .viz .ln { stroke: var(--border-gold); stroke-width: 2; fill: none; }
+    .viz .ln-dim { stroke: var(--border); stroke-width: 2; fill: none; }
+    .viz .f-gold { fill: var(--gold); }
+    .viz .f-track { fill: var(--surface-2); }
+    .viz .f-teal { fill: var(--accent-teal); }
+  </style>
+  <!-- Proposal view tracking (Vercel Web Analytics) -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <img src="/proposals/bioaligned-life/LSD-logo.svg" alt="Local Sun Digital" />
+  <span class="nav-label">Prepared for <span>Dr. Val Franc · The BioAligned Life</span> · December 2026</span>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg-lines" aria-hidden="true">
+    <div class="hero-line h"></div>
+    <div class="hero-line h"></div>
+    <div class="hero-line h"></div>
+    <div class="hero-line v"></div>
+    <div class="hero-line v"></div>
+    <div class="hero-line v"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      Growth Proposal · Local Sun Digital
+    </div>
+    <h1>Give The BioAligned Life<br/><span class="gold">a home of its own.</span></h1>
+    <p class="hero-sub">A website built for you, kept running, and backed by new landing pages every month, so the January launch has somewhere worthy of $197 a month to send people.</p>
+    <div class="badge-row">
+      <span class="badge">Website + hosting</span>
+      <span class="badge">A new landing page every month</span>
+      <span class="badge">Meta + YouTube ads (Phase 2)</span>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      Scroll to explore
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── WHERE YOU ARE ── -->
+<section class="section section-tint-gold">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">Where You Are Today</div>
+      <h2 class="section-title">People are joining before you've even launched.</h2>
+      <p class="section-sub">You have 26 years of practice, a one-to-many membership already taking members by word of mouth, and an Olympic-coach partnership that fills rooms. What's missing is the place it all lives.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <div class="stat-num">$197</div>
+        <div class="stat-label">a month for The BioAligned Life: a weekly masterclass plus a live Q&amp;A</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num">39</div>
+        <div class="stat-label">people at the last Blueprint for Champions virtual event with Steve Anderson</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num">Jan 19</div>
+        <div class="stat-label">the next Blueprint for Champions, with the public membership launch close behind</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num">$100K</div>
+        <div class="stat-label">the monthly goal for taking The BioAligned Life global</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── THE GAP: comparison (light section as a breather) ── -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">The Gap</div>
+      <h2 class="section-title">A tip jar is the wrong front door for a $197 clinical membership.</h2>
+      <p class="section-sub">Buy Me a Coffee is a fine way to take payments. As the only place people meet The BioAligned Life, it undersells you.</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr><th></th><th>Buy Me a Coffee (today)</th><th class="win">Your own website</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>First impression</td><td>A tip box with $10 / $25 / $50 buttons sits beside the $197 offer</td><td class="win">A premium health brand built around you and BioAlignment&trade;</td></tr>
+          <tr><td>Social proof</td><td>Shows a &ldquo;1 supporter&rdquo; counter to every visitor</td><td class="win">Testimonials, athlete stories, the Steve Anderson partnership, video</td></tr>
+          <tr><td>Explaining the offer</td><td>One short list of features</td><td class="win">A full sales page: who it's for, what each week looks like, a sample masterclass, FAQ</td></tr>
+          <tr><td>Ownership</td><td>Their brand, their domain, their footer</td><td class="win">Your domain and your brand, with content you own if a platform changes its rules</td></tr>
+          <tr><td>Found on Google</td><td>Next to nothing ranks for your name</td><td class="win">Pages built to rank for Dr. Val Franc, BioAlignment and the topics you teach</td></tr>
+          <tr><td>Email list</td><td>No way to capture someone who isn't ready to pay $197 yet</td><td class="win">Free masterclass and guide sign-ups that build a list you own</td></tr>
+          <tr><td>Events &amp; offers</td><td>No pages for Blueprint for Champions, masterclasses or your 1:1 practice</td><td class="win">A dedicated landing page for each one</td></tr>
+          <tr><td>Ads &amp; partners</td><td>No Meta Pixel and no way to track members who come through Integrus</td><td class="win">Pixel, analytics and a tracked partner page, so ads and revenue splits can be measured</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-sub" style="margin: 28px auto 0; text-align:center; max-width:680px;">You don't have to leave Buy Me a Coffee on day one. The site sends people to your current checkout, so nothing changes for your existing members.</p>
+  </div>
+</section>
+
+<!-- ── HOW MEMBERS WILL FIND YOU ── -->
+<section class="section section-tint-blue">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">The Path To Membership</div>
+      <h2 class="section-title">Everything points to one place.</h2>
+      <p class="section-sub">Clips, events, partners and later ads all send people to your site. There they either join or take something free first, and the free route leads back to the membership.</p>
+    </div>
+    <svg class="viz" viewBox="0 0 1000 300" role="img" aria-label="Clips and ads, and the Integrus partner page, lead to your website, then to a free masterclass sign-up, then to BioAligned Life membership">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="f-gold"/>
+        </marker>
+      </defs>
+      <!-- nodes -->
+      <rect x="10" y="60" width="210" height="96" rx="16" class="node"/>
+      <text x="115" y="100" text-anchor="middle" font-size="17" font-weight="800" class="t-main">Clips, events &amp; ads</text>
+      <text x="115" y="126" text-anchor="middle" font-size="13" class="t-muted">Masterclass clips, Blueprint</text>
+      <text x="115" y="144" text-anchor="middle" font-size="13" class="t-muted">for Champions, Meta/YouTube</text>
+
+      <rect x="270" y="60" width="210" height="96" rx="16" class="node-gold"/>
+      <text x="375" y="102" text-anchor="middle" font-size="18" font-weight="900" class="t-gold">Your website</text>
+      <text x="375" y="128" text-anchor="middle" font-size="13" class="t-muted">Your story, BioAlignment,</text>
+      <text x="375" y="146" text-anchor="middle" font-size="13" class="t-muted">testimonials, events</text>
+
+      <rect x="530" y="60" width="210" height="96" rx="16" class="node"/>
+      <text x="635" y="100" text-anchor="middle" font-size="17" font-weight="800" class="t-main">Free masterclass</text>
+      <text x="635" y="126" text-anchor="middle" font-size="13" class="t-muted">Email sign-up for people</text>
+      <text x="635" y="144" text-anchor="middle" font-size="13" class="t-muted">not ready to join yet</text>
+
+      <rect x="790" y="60" width="200" height="96" rx="16" class="node-teal"/>
+      <text x="890" y="100" text-anchor="middle" font-size="17" font-weight="800" class="t-teal">Member</text>
+      <text x="890" y="126" text-anchor="middle" font-size="13" class="t-muted">The BioAligned Life</text>
+      <text x="890" y="144" text-anchor="middle" font-size="13" class="t-muted">$197 / month</text>
+
+      <rect x="270" y="210" width="210" height="72" rx="16" class="node"/>
+      <text x="375" y="242" text-anchor="middle" font-size="15" font-weight="800" class="t-main">Integrus partner page</text>
+      <text x="375" y="264" text-anchor="middle" font-size="13" class="t-muted">Tracked sign-ups for the split</text>
+
+      <!-- arrows -->
+      <path d="M222 108 L266 108" class="ln" marker-end="url(#arr)"/>
+      <path d="M482 108 L526 108" class="ln" marker-end="url(#arr)"/>
+      <path d="M742 108 L786 108" class="ln" marker-end="url(#arr)"/>
+      <path d="M375 208 L375 160" class="ln" marker-end="url(#arr)"/>
+      <!-- direct join route -->
+      <path d="M375 58 C 375 18, 890 18, 890 56" class="ln-dim" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+      <text x="632" y="30" text-anchor="middle" font-size="12" font-weight="700" class="t-dim">ready now: join straight from the site</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PACKAGE 1 ── -->
+<section class="section">
+  <div class="container">
+    <div class="package-header">
+      <div class="pkg-num">1</div>
+      <div class="pkg-title">The Foundation Retainer</div>
+      <div class="pkg-price">$497 / month</div>
+    </div>
+    <p style="font-size:15px; color:var(--text-muted); margin-bottom: 36px; max-width:640px;">
+      One monthly fee covers the website build, keeping it running, and a new landing page whenever you launch something. There's no separate build invoice: the site is built in month one and kept fresh from then on.
+    </p>
+    <div class="grid-3">
+      <div class="card gold-border">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+        </div>
+        <div class="card-title">Your website, built in month one</div>
+        <p class="card-body">Home, About Dr. Val, a full BioAligned Life sales page, 1:1 BioAlignment with an inquiry form, and Events. It works on mobile, loads fast, and has on-page SEO for your name and BioAlignment.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        </div>
+        <div class="card-title">A new landing page every month</div>
+        <p class="card-body">One page a month for a masterclass, an event, an offer or a partner. Blueprint for Champions gets its own page, and so can a co-branded BioAligned Integrus Life page.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0116 0"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.5"/></svg>
+        </div>
+        <div class="card-title">A free offer to grow your list</div>
+        <p class="card-body">A free guide or recorded masterclass that collects emails from people who aren't ready to pay $197 yet, so they hear from you again.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+        </div>
+        <div class="card-title">Hosting, security &amp; updates</div>
+        <p class="card-body">We handle hosting, backups, security and updates. Content edits and new testimonials usually go live within 2 business days.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </div>
+        <div class="card-title">Tracking that's ready for ads</div>
+        <p class="card-body">The Meta Pixel, Google Analytics and conversion tracking are set up from the start, so ads can be measured the day they go on.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        </div>
+        <div class="card-title">A short monthly report</div>
+        <p class="card-body">Each month you get your visitors, sign-ups and where they came from, in plain language.</p>
+      </div>
+    </div>
+
+    <div class="stat-callout">
+      <svg class="viz" style="width:100%; max-width:420px;" viewBox="0 0 420 110" role="img" aria-label="$497 a month is about 2.5 BioAligned Life memberships">
+        <rect x="0" y="40" width="130" height="34" rx="8" class="f-track"/>
+        <rect x="140" y="40" width="130" height="34" rx="8" class="f-track"/>
+        <rect x="280" y="40" width="130" height="34" rx="8" class="f-track"/>
+        <rect x="0" y="40" width="130" height="34" rx="8" class="f-gold"/>
+        <rect x="140" y="40" width="130" height="34" rx="8" class="f-gold"/>
+        <rect x="280" y="40" width="68" height="34" rx="8" class="f-gold"/>
+        <text x="65" y="28" text-anchor="middle" font-size="12" font-weight="700" class="t-dim">Member 1</text>
+        <text x="205" y="28" text-anchor="middle" font-size="12" font-weight="700" class="t-dim">Member 2</text>
+        <text x="345" y="28" text-anchor="middle" font-size="12" font-weight="700" class="t-dim">Member 3</text>
+        <text x="0" y="100" font-size="13" font-weight="700" class="t-muted">$197 each</text>
+        <text x="410" y="100" text-anchor="end" font-size="13" font-weight="800" class="t-gold">$497 ≈ 2.5 members</text>
+      </svg>
+      <div class="stat-note"><strong style="color:var(--text);">The site pays for itself at about 3 members.</strong> Everything after the third member who joins through it is growth. A 6-month minimum, then month to month. The domain stays in your name, and the site and content belong to you.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PACKAGE 2: Phase 2 ── -->
+<section class="section section-tint-teal">
+  <div class="container">
+    <div class="package-header">
+      <div class="pkg-num">2</div>
+      <div class="pkg-title">Paid Growth <span class="phase-tag">Phase 2 · around month 3</span></div>
+      <div class="pkg-price">From $750 / month</div>
+    </div>
+    <p style="font-size:15px; color:var(--text-muted); margin-bottom: 36px; max-width:640px;">
+      Ads work best once the site is live and tracking, and a few member stories prove the offer. We'd add these when you're ready, not on day one.
+    </p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </div>
+        <div class="card-title">Email nurture sequence</div>
+        <p class="card-body">5 to 7 emails that turn free sign-ups into members, written in your voice. <strong style="color:var(--gold);">$750 one time.</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-3-8z"/></svg>
+        </div>
+        <div class="card-title">Meta ads (Facebook &amp; Instagram)</div>
+        <p class="card-body">Promote free masterclasses and Blueprint for Champions, then retarget visitors with the membership. <strong style="color:var(--gold);">$750/month</strong> plus ad spend, starting around $600/month to test.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+        </div>
+        <div class="card-title">YouTube ads</div>
+        <p class="card-body">Run masterclass clips to people searching health and performance topics. <strong style="color:var(--gold);">$750/month, or $1,200 with Meta</strong>, plus ad spend from about $500/month.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:32px;">
+      <div class="card">
+        <div class="card-title">You're ready for ads when:</div>
+        <ul class="check-list" style="margin-top:14px;">
+          <li><span class="check-icon"><svg width="12" height="12" fill="none" stroke="var(--gold)" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>The website is live, with the Pixel and conversion tracking working</li>
+          <li><span class="check-icon"><svg width="12" height="12" fill="none" stroke="var(--gold)" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>There are 3 to 5 member testimonials, written or on video</li>
+          <li><span class="check-icon"><svg width="12" height="12" fill="none" stroke="var(--gold)" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>The free masterclass page is already turning visitors into members</li>
+          <li><span class="check-icon"><svg width="12" height="12" fill="none" stroke="var(--gold)" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Short masterclass clips are ready to use as ads</li>
+        </ul>
+      </div>
+      <div class="callout-note" style="margin-top:0; align-self:start;">
+        <strong>A note on health ads.</strong> Meta doesn't allow ads that point at a viewer's own condition ("Struggling with your autoimmune disease?"). We write the ads around education and outcomes instead, which suits BioAlignment's message anyway.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TIMELINE ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">First 30 Days</div>
+      <h2 class="section-title">Live before Blueprint for Champions.</h2>
+      <p class="section-sub">Start this month, and the site and its event page can be up in time for the January 19 event.</p>
+    </div>
+    <svg class="viz" viewBox="0 0 1000 200" role="img" aria-label="Week 1 kickoff, week 2 copy and design, week 3 build and tracking, week 4 revisions and launch, then Blueprint for Champions on January 19">
+      <path d="M60 90 L940 90" class="ln-dim"/>
+      <path d="M60 90 L690 90" class="ln"/>
+      <circle cx="60" cy="90" r="10" class="f-gold"/>
+      <circle cx="270" cy="90" r="10" class="f-gold"/>
+      <circle cx="480" cy="90" r="10" class="f-gold"/>
+      <circle cx="690" cy="90" r="10" class="f-gold"/>
+      <circle cx="940" cy="90" r="16" class="f-teal"/>
+      <text x="60" y="58" text-anchor="middle" font-size="13" font-weight="800" class="t-gold">WEEK 1</text>
+      <text x="60" y="128" text-anchor="middle" font-size="15" font-weight="800" class="t-main">Kickoff call</text>
+      <text x="60" y="150" text-anchor="middle" font-size="12" class="t-muted">Story, photos, logins</text>
+      <text x="270" y="58" text-anchor="middle" font-size="13" font-weight="800" class="t-gold">WEEK 2</text>
+      <text x="270" y="128" text-anchor="middle" font-size="15" font-weight="800" class="t-main">Copy + design</text>
+      <text x="270" y="150" text-anchor="middle" font-size="12" class="t-muted">Home + membership page</text>
+      <text x="480" y="58" text-anchor="middle" font-size="13" font-weight="800" class="t-gold">WEEK 3</text>
+      <text x="480" y="128" text-anchor="middle" font-size="15" font-weight="800" class="t-main">Build + tracking</text>
+      <text x="480" y="150" text-anchor="middle" font-size="12" class="t-muted">Event page, free offer, Pixel</text>
+      <text x="690" y="58" text-anchor="middle" font-size="13" font-weight="800" class="t-gold">WEEK 4</text>
+      <text x="690" y="128" text-anchor="middle" font-size="15" font-weight="800" class="t-main">Revise + launch</text>
+      <text x="690" y="150" text-anchor="middle" font-size="12" class="t-muted">One round of changes</text>
+      <text x="940" y="58" text-anchor="end" font-size="13" font-weight="800" class="t-teal">JAN 19</text>
+      <text x="940" y="128" text-anchor="end" font-size="15" font-weight="800" class="t-main">Blueprint</text>
+      <text x="940" y="150" text-anchor="end" font-size="12" class="t-muted">for Champions</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── WHY LSD ── -->
+<section class="section section-tint-gold">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">Why Local Sun Digital</div>
+      <h2 class="section-title">We already know the ecosystem you're building in.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="why-card">
+        <div class="icon-wrap" style="flex-shrink:0;">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/></svg>
+        </div>
+        <div class="why-body">
+          <div class="why-title">Inside the AOD and Integrus network</div>
+          <p class="why-desc">We build for Joe's ecosystem and the Gatherly Virtual Office, so co-branded pages and partner tracking fit straight in.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap" style="flex-shrink:0;">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        </div>
+        <div class="why-body">
+          <div class="why-title">One partner from site to ads</div>
+          <p class="why-desc">The same team builds the site, the landing pages and later the ads, so tracking and messaging never get lost between vendors.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap" style="flex-shrink:0;">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        </div>
+        <div class="why-body">
+          <div class="why-title">You own everything</div>
+          <p class="why-desc">Your domain, your content and your email list stay yours, whatever platform or vendor you use later.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── INVESTMENT ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">Investment</div>
+      <h2 class="section-title">What It Costs. What You Get.</h2>
+      <p class="section-sub">Start with the Foundation. Add paid growth when the offer is proven.</p>
+    </div>
+    <div class="pricing-table" style="max-width: 680px; margin: 0 auto;">
+      <div class="pricing-row">
+        <div class="pricing-pkg">
+          The Foundation Retainer
+          <small>Website build, hosting and care, one landing page a month, tracking, monthly report</small>
+        </div>
+        <div class="pricing-amt">$497/mo</div>
+      </div>
+      <div class="pricing-row">
+        <div class="pricing-pkg">
+          Email nurture sequence <span style="color:var(--text-dim); font-weight:500;">(Phase 2, optional)</span>
+          <small>5 to 7 emails that turn free sign-ups into members</small>
+        </div>
+        <div class="pricing-amt">$750 once</div>
+      </div>
+      <div class="pricing-row">
+        <div class="pricing-pkg">
+          Meta <em>or</em> YouTube ads <span style="color:var(--text-dim); font-weight:500;">(Phase 2, optional)</span>
+          <small>Management, creative and reporting; ad spend paid directly to the platform</small>
+        </div>
+        <div class="pricing-amt">$750/mo</div>
+      </div>
+      <div class="pricing-row">
+        <div class="pricing-pkg">
+          Meta <em>and</em> YouTube ads <span style="color:var(--text-dim); font-weight:500;">(Phase 2, optional)</span>
+          <small>Both platforms, one team</small>
+        </div>
+        <div class="pricing-amt">$1,200/mo</div>
+      </div>
+      <div class="pricing-row total">
+        <div class="pricing-pkg">To start today</div>
+        <div class="pricing-amt">$497/mo</div>
+      </div>
+      <div class="pricing-note">The Foundation Retainer has a 6-month minimum, then runs month to month. Prices are in USD. Ad spend is paid directly to Meta or Google and isn't included in management fees.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="container">
+    <p class="section-label" style="margin-bottom: 16px;">Ready when you are</p>
+    <h2 class="cta-title">Let's launch The BioAligned Life <span style="color:var(--gold);">the way it deserves.</span></h2>
+    <p class="cta-sub">Approve the Foundation, book a kickoff call, and we'll have you live before January 19.</p>
+    <div>
+      <a href="mailto:jentzen@localsundigital.com?subject=The BioAligned Life Proposal - Let's Talk" class="btn-primary">
+        Get Started
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div>
+      <a href="mailto:jentzen@localsundigital.com?subject=The BioAligned Life Proposal - Question" class="btn-ghost">
+        Have a question? Let's talk.
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <img src="/proposals/bioaligned-life/LSD-logo.svg" alt="Local Sun Digital" />
+  <span class="footer-note">© 2026 Local Sun Digital · Prepared exclusively for Dr. Val Franc · The BioAligned Life</span>
+</footer>
+
+</body>
+</html>
