@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
+      <link rel="preconnect" href="https://api.leadconnectorhq.com" />
+      <link rel="preconnect" href="https://stcdn.leadconnectorhq.com" crossOrigin="" />
       <section className="page-hero night" aria-labelledby="page-title">
         <p className="label" data-reveal="fade" data-intro>Contact</p>
         <h1 id="page-title" className="page-hero__title t-xl" style={{ marginTop: '1.25rem' }}>
@@ -24,7 +26,7 @@ export default function Contact() {
         <div className="wrap contact-grid">
           <div style={{ display: 'grid', gap: '1.25rem' }}>
             <h2 id="book-title" className="label">Choose a date and time</h2>
-            <GhlEmbed src={site.bookingUrl} id="BaehU5q6Dx4fjczoZ9TF_lsd" title="Book a call with Local Sun Digital" height={1100} />
+            <GhlEmbed src={site.bookingUrl} id="BaehU5q6Dx4fjczoZ9TF_lsd" title="Book a call with Local Sun Digital" height={1100} fallback="Calendar not loading? Open it on its own page" />
           </div>
           <div style={{ display: 'grid', gap: 'clamp(2.5rem, 2rem + 2vw, 4rem)' }}>
             <div style={{ display: 'grid', gap: '1.25rem' }}>
@@ -43,7 +45,7 @@ export default function Contact() {
             </div>
             <div style={{ display: 'grid', gap: '1.25rem' }}>
               <h2 className="label">Send a note</h2>
-              <GhlEmbed src={site.formUrl} id={`inline-${site.formId}`} title="Contact form" height={620} />
+              <GhlEmbed src={site.formUrl} id={`inline-${site.formId}`} title="Contact form" height={720} fallback="Form not loading? Open it on its own page" openLabel="Write us a note" />
             </div>
           </div>
         </div>
